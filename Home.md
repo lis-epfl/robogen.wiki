@@ -1,4 +1,4 @@
-# Welcome to the RoboGen wki
+# Welcome to the RoboGen Developer wiki
 
 **The information here is principally for those that would like to develop RoboGen**
 
