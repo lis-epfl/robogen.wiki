@@ -1,4 +1,4 @@
 Welcome to the robogen-simulator wiki!
 
-## Pages:
-- [**Building robogen simulator on Mac**](https://github.com/amaesani/robogen-simulator/wiki/Building-robogen-simulator-on-Mac)
+## Misc:
+- [**Building robogen simulator on Mac**](https://github.com/lis-epfl/robogen/wiki/Building-robogen-simulator-on-Mac)
