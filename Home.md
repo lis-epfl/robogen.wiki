@@ -27,7 +27,30 @@ There are two main components to RoboGen: the **Evolution Engine** and the **Sim
 
 Once you are familiar with all of these points you may wish to understand how we provide experimental support for HyperNEAT.  We use a port of Peter CH's MultiNEAT library (https://github.com/peter-ch/MultiNEAT), which can be found under src/evolution/neat.  All of the logic for actually using that library for RoboGen is found in the NeatContainer (src/evolution/engine/neat/NeatContainer).  The way that this is implemented could certainly be improved, but has worked fairly well for our purposes so far.
 
+### Simulation Engine
 
+The simulation engine is built on top of the Open Dynamics Engine (http://www.ode.org/).  Before modifying the RoboGen simulation engine you should first be well-versed in ODE.  Read through their docs, and have a look at their demos (most of the functionality of ODE is contained within the demos somewhere).
+
+The simulation engine is typically invoked in one of two ways.  Either by running robogen-server to perform fitness evaluations for the evolver or by running robogen-file-viewer to "play back" a hand-designed or previously evolved robot.  The main code for these executables is found in src/RobogenServer.cpp and src/viewer/FileViewer.cpp, respectively.  In either case Simulator::runSimulations will be called, so to see how the simutions are actually run you should look at src/Simulator.cpp  This in turn relies on many pieces of code organized as follows
+* src/model contains all of the physical models of any object in the RoboGen universe.  This includes robots, obstacles, and light sources.
+    * Robots (defined in src/Robot) are composed of physical components (defined in src/model/components and the subdirectories thereof).  **Note:** these are the actual physical models of the robot components.  Things like sensors and actuators will belong to one of these physical models and the code describing them lives in src/model/sensors and src/model/motors respectively.
+    * All other objects (e.g. obstacles and light sources) are defined under src/model/objects
+* It is important to realize that what you actually see when a robot is visualized is not the physical model itself (although this can be seen by running robogen-file-viewer with the --debug option).  Each component is generally modelled as a collection of geometric primitives, whereas what is visualized is a mesh representing how the component will be 3D printed.  That being said, every model in robogen has a corresponding render component found in src/render/components
+
+A number of other relevant pieces of code can be found under src/utils, including src/utils/RobogenCollision, which handles all physical collisions between objects.
+
+
+### Communication
+
+TODO
+
+### Scriptable Scenarios
+
+TODO
+
+### Arduino
+
+TODO
 
 
 ## Misc:
